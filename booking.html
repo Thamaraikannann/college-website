@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Form</title>
+<style>
+  body { font-family: Arial; background: #f4f6f9; margin:0; padding:0;}
+  .container { max-width:700px; margin:40px auto; background:#fff; padding:25px; border-radius:10px; box-shadow:0 6px 15px rgba(0,0,0,0.1);}
+  h2 { text-align:center; color:#333;}
+  label { display:block; margin:12px 0 5px; font-weight:bold;}
+  input, select, textarea { width:100%; padding:10px; border-radius:6px; border:1px solid #ccc; margin-bottom:15px; font-size:15px;}
+  .time-box { display:flex; gap:15px;}
+  .time-box div { flex:1; }
+  button { width:100%; padding:12px; font-size:16px; background:#007bff; color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  button:hover { background:#0056b3; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Booking Form</h2>
+  <form onsubmit="return validateForm()">
+    <label>Your Name *</label>
+    <input type="text" name="name" required>
+    <label>Department *</label>
+    <input type="text" name="department" required>
+    <label>Mail ID *</label>
+    <input type="email" name="email" required>
+    <label>Mobile No *</label>
+    <input type="tel" name="mobile" pattern="[0-9]{10}" placeholder="Enter 10 digit number" required>
+    <label>Date *</label>
+    <input type="date" name="date" required>
+    <label>Time *</label>
+    <div class="time-box">
+      <div><input type="time" name="fromTime" required></div>
+      <div><input type="time" name="toTime" required></div>
+    </div>
+    <label>Event Name *</label>
+    <input type="text" name="event" required>
+    <label>Chief Guest Details</label>
+    <textarea name="guest" rows="3" placeholder="Enter Chief Guest details..."></textarea>
+    <label>Invitation (PDF Upload)</label>
+    <input type="file" name="invitation" accept="application/pdf">
+    <button type="submit">Submit Booking</button>
+  </form>
+</div>
+
+<script>
+function validateForm() {
+  const form = document.forms[0];
+  const name = form["name"].value.trim();
+  const department = form["department"].value.trim();
+  const email = form["email"].value.trim();
+  const mobile = form["mobile"].value.trim();
+  const date = form["date"].value.trim();
+  const fromTime = form["fromTime"].value.trim();
+  const toTime = form["toTime"].value.trim();
+  const event = form["event"].value.trim();
+
+  if (!name || !department || !email || !mobile || !date || !fromTime || !toTime || !event) {
+    alert("⚠ Please fill all required fields!");
+    return false;
+  }
+
+  if (mobile.length !== 10 || isNaN(mobile)) {
+    alert("⚠ Mobile number must be 10 digits!");
+    return false;
+  }
+
+  // Get bookings from localStorage
+  let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+
+  // Check overlap
+  for (let b of bookings) {
+    if (b.date === date) {
+      if (!(toTime <= b.fromTime || fromTime >= b.toTime)) {
+        alert("⚠ This time slot is already booked!");
+        return false;
+      }
+    }
+  }
+
+  // Save booking
+  bookings.push({ date, fromTime, toTime });
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+  alert("✅ Booking successful!");
+  form.reset();
+  return false; // prevent page reload for testing
+}
+</script>
+
+</body>
+</html>

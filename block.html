@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 id="blockName">Block</h1>
+    <ul id="hallList"></ul>
+  </div>
+
+  <script>
+    const halls = {
+      "A": [
+        "A 1st Hall - Capacity: 300 Students",
+        "A 2nd Hall - Capacity: 100 Students",
+        "A Lab - Capacity: 150 Students"
+      ],
+      "B": [
+        "B Hall - Capacity: 300 Students",
+        "B 1st Lab - Capacity: 150 Students",
+        "B 2nd Lab - Capacity: 150 Students",
+        "B 3rd Lab - Capacity: 150 Students",
+        "B 4th Lab - Capacity: 150 Students"
+      ],
+      "D": [
+        "D EEE Core Lab 1 - Capacity: 60 Students",
+        "D EEE Core Lab 2 - Capacity: 60 Students",
+        "D EEE Core Lab 3 - Capacity: 60 Students",
+        "D 1st Lab D Hall - Capacity: 60 Students"
+      ],
+      "E": [
+        "E MECH Lab 1 - Capacity: 60 Students",
+        "E MECH Lab 2 - Capacity: 60 Students",
+        "E Hall - Capacity: 100 Students"
+      ],
+      "H": [
+        "H ECE Lab 1 - Capacity: 60 Students",
+        "H ECE Lab 2 - Capacity: 60 Students",
+        "H 1st Hall - Capacity: 100 Students",
+        "H 2nd Hall - Capacity: 100 Students"
+      ],
+      "F": [
+        "F Auditorium - Capacity: 700 Students",
+        "F Main Hall - Capacity: 400 Students",
+        "F Lab 1 - Capacity: 150 Students",
+        "F Lab 2 - Capacity: 150 Students",
+        "F Class 1 - Capacity: 70 Students",
+        "F Class 2 - Capacity: 170 Students"
+      ],
+      "OpenAuditorium": [
+        "Open Auditorium - Capacity: 2000+ Students"
+      ]
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const block = params.get("block");
+    document.getElementById("blockName").innerText = block + " Block Details";
+
+    let hallList = document.getElementById("hallList");
+    halls[block].forEach(hall => {
+      let li = document.createElement("li");
+      li.textContent = hall;
+
+      let btn = document.createElement("button");
+      btn.innerText = "Book Now";
+      btn.onclick = () => location.href = "booking.html?hall=" + encodeURIComponent(hall);
+
+      li.appendChild(btn);
+      hallList.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>
